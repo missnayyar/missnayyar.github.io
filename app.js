@@ -11,7 +11,10 @@ function render(){
  const featured=document.getElementById('featured-olevel');
  const lessonMatch=(filter==='all'||filter==='O Level')&&(!term||'امید کی خوشی umid umeed ummid ki khushi sir syed سر سید احمد خان o level urdu literature فکر فن peile mis neer مس نیر'.includes(term));
  featured.hidden=!lessonMatch;
- const total=results.length+(lessonMatch?1:0);
+ const overcoat = document.getElementById('featured-overcoat');
+ const overMatch=(filter==='all'||filter==='O Level')&&(!term||'اوور کوٹ اوورکوٹ overcoat over coat غلام عباس ghulam abbas o level urdu literature فکر فن علامات علامت نگاری peile مس نیر'.includes(term));
+ if(overcoat)overcoat.hidden=!overMatch;
+ const total=results.length+(lessonMatch?1:0)+(overMatch?1:0);
  count.textContent=total+' resource'+(total===1?'':'s');empty.hidden=total!==0;
 }
 function selectFilter(value){filter=value;document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active',b.dataset.filter===value);b.setAttribute('aria-pressed',String(b.dataset.filter===value))});render()}
