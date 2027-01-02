@@ -6,7 +6,7 @@ window.RESOURCES = [
  {heading:"سوالات",items:["اس اقتباس کے ماحول کی دو نمایاں خصوصیات بیان کیجیے۔","کتاب اور آخری پتے کے ذریعے مصنف نے کس کیفیت کو ظاہر کیا ہے؟ اپنے جواب کی دلیل متن سے دیجیے۔","حارث کے کردار کے بارے میں آپ کا کیا تاثر قائم ہوتا ہے؟","ایک مربوط پیراگراف لکھیے: نکتہ، متنی شہادت، تشریح اور قاری پر اثر۔"]}
  ],answer:"ممکنہ نکات: خاموشی اور تنہائی؛ پرانی کتاب ماضی یا یاد کی علامت ہو سکتی ہے؛ پتّا تبدیلی یا کسی مرحلے کے اختتام کی طرف اشارہ کرتا ہے۔ دوسرے مدلل تاثرات بھی قبول کریں۔"
 },
-{id:"o-level-writing",category:"O Level",type:"Argumentative writing",code:"Urdu 3247 / 3248",title:"Building a balanced argument",urdu:"استدلالی تحریر",description:"Plan both sides of an argument, organise evidence and write a reasoned conclusion.",language:"ur",sections:[
+{id:"o-level-writing",category:"O Level",type:"Discursive writing · supplementary practice",code:"Urdu 3247 / 3248",title:"Discursive writing: weighing both sides",urdu:"متوازن مباحثاتی تحریر",description:"A supplementary comparison exercise; the full Argumentative Essay unit teaches Miss Nayyar’s stance-based method.",language:"ur",sections:[
  {heading:"عنوان",paragraph:"کیا امتحانات طلبہ کی صلاحیتوں کو جانچنے کا بہترین ذریعہ ہیں؟"},
  {heading:"منصوبہ بندی",items:["اپنا ابتدائی مؤقف ایک یا دو جملوں میں لکھیے۔","امتحانات کے حق میں دو مضبوط دلائل اور ہر دلیل کی ایک مثال دیجیے۔","امتحانات کے خلاف دو دلائل اور ہر دلیل کی ایک مثال دیجیے۔","مخالف مؤقف کا احترام کرتے ہوئے اپنا جواب دیجیے۔","موازنہ کر کے نتیجہ اخذ کیجیے۔"]},
  {heading:"خود جائزہ",items:["کیا ہر پیراگراف ایک واضح نکتے سے شروع ہوتا ہے؟","کیا میں نے مثال کو دلیل سے جوڑا ہے؟","کیا میری زبان رسمی اور مربوط ہے؟","کیا میرے نتیجے میں واضح مؤقف موجود ہے؟"]}

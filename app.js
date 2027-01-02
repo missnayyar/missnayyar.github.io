@@ -6,9 +6,10 @@ const educatorMarkup='<aside class="educator-note" lang="ur" dir="rtl" aria-labe
 const resourceText=r=>r.title+'\n'+r.code+' • '+r.type+'\n\n'+r.sections.map(s=>s.heading+'\n'+(s.paragraph||'')+(s.items?'\n'+s.items.map((v,i)=>(i+1)+'. '+v).join('\n'):'')).join('\n\n')+'\n\nNayyar Sultana — Literature, Learning & Legacy\nOriginal starter practice material.\n\n'+educatorNote+'\n— مس نیر';
 const searchTokens=s=>String(s).toLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/u).filter(Boolean);
 const matchesSearch=(query,haystack)=>{const terms=searchTokens(query), text=searchTokens(haystack).join(' ');return terms.every(t=>text.includes(t));};
-const commonLessonTerms='cambridge caie o level olevel urdu 3247 literature notes summary explanation analysis literary devices themes symbolism fanni mahasin fikri mahasin peile peeil peei exam past paper practice questions answers worksheet mcq ppt powerpoint presentation teacher student miss nayyar nayyar sultana مس نیر فکر فن فنی محاسن فکری محاسن خلاصہ تشریح سوالات مشق';
+const commonLessonTerms='cambridge caie o level olevel urdu 3247 paper 2 paper2 literature notes summary explanation analysis literary devices themes symbolism fanni mahasin fikri mahasin peile peeil peei exam past paper practice questions answers worksheet mcq ppt powerpoint presentation teacher student miss nayyar nayyar sultana مس نیر فکر فن فنی محاسن فکری محاسن خلاصہ تشریح سوالات مشق';
 const hopeTerms='امید کی خوشی umid umeed ummeed ummid ki khushi sir syed sir sayed sir sayyid ahmad ahmed khan سر سید احمد خان '+commonLessonTerms;
 const coatTerms='اوور کوٹ اوورکوٹ overcoat over coat ghulam gulam abbas غلام عباس irony plot character short story symbolism افسانہ علامت نگاری '+commonLessonTerms;
+const argumentTerms='مضمون دلیل مضمونِ دلیل دلائل استدلال mazmoon mazmun daleel dalil argumentative essay essay writing writing skills paper 1 paper1 grade 8 foundation first language cambridge caie o level olevel urdu 3247 miss nayyar nayyar sultana مس نیر stance claim counterargument rebuttal assessment model essay ppt powerpoint worksheet practice mcq notes lesson plan مشق تحریر پی پی ٹی اساتذہ';
 function render(){
  const term=search.value.trim();
  const results=RESOURCES.filter(r=>(filter==='all'||r.category===filter)&&matchesSearch(term,[r.title,r.urdu,r.description,r.type,r.code,r.category].join(' ')));
@@ -19,7 +20,11 @@ function render(){
  const overcoat = document.getElementById('featured-overcoat');
  const overMatch=(filter==='all'||filter==='O Level')&&matchesSearch(term,coatTerms);
  if(overcoat)overcoat.hidden=!overMatch;
- const total=results.length+(lessonMatch?1:0)+(overMatch?1:0);
+ const writingMatch=(filter==='all'||filter==='O Level')&&matchesSearch(term,argumentTerms);
+ document.getElementById('featured-argument').hidden=!writingMatch;
+ document.getElementById('paper1-group').hidden=!writingMatch;
+ document.getElementById('paper2-group').hidden=!(lessonMatch||overMatch);
+ const total=results.length+(lessonMatch?1:0)+(overMatch?1:0)+(writingMatch?1:0);
  count.textContent=total+' resource'+(total===1?'':'s');empty.hidden=total!==0;
 }
 function selectFilter(value){filter=value;document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active',b.dataset.filter===value);b.setAttribute('aria-pressed',String(b.dataset.filter===value))});render()}
